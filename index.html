@@ -5,15 +5,18 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#FAF7F1">
 <title>Letras e Números</title>
+<link rel="apple-touch-icon" href="icone.png">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;background:#FAF7F1;color:#17181A;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding:14px}
+body{margin:0;background-color:#FAF7F1;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='130' height='130'%3E%3Cg fill='%23E2D8C4' font-family='system-ui,sans-serif' font-weight='700' font-size='26'%3E%3Ctext x='8' y='34'%3EA%3C/text%3E%3Ctext x='66' y='30'%3E7%3C/text%3E%3Ctext x='32' y='80'%3E2%3C/text%3E%3Ctext x='86' y='88'%3Eb%3C/text%3E%3Ctext x='6' y='116'%3E3%3C/text%3E%3Ctext x='72' y='122'%3EK%3C/text%3E%3C/g%3E%3C/svg%3E");color:#17181A;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding:14px}
 .wrap{max-width:640px;margin:0 auto}
 .top{display:flex;align-items:center;gap:9px;margin-bottom:16px}
 .ib{width:50px;height:50px;flex:0 0 50px;border-radius:12px;border:1.5px solid #D6CFC1;background:#fff;color:#17181A;font-size:21px;line-height:1;cursor:pointer}
 h1{font-size:19px;font-weight:600;margin:0;flex:1}
 .pt{padding:9px 14px;border-radius:8px;border:1.5px solid #D6CFC1;background:#fff;font-size:15px;font-weight:600}
 .sc{display:none}.sc.on{display:block}
+.mascote{text-align:center;margin-bottom:14px}
+.mascote img{width:150px;height:auto;border-radius:16px}
 .hm{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .hm button{min-height:96px;border-radius:12px;border:1.5px solid #D6CFC1;background:#fff;color:#17181A;text-align:left;padding:18px;font:inherit;cursor:pointer;display:flex;flex-direction:column;justify-content:center}
 .hm b{font-size:18px;font-weight:600}
@@ -57,6 +60,7 @@ h1{font-size:19px;font-weight:600;margin:0;flex:1}
     <button class="ib" id="gr" aria-label="Ajustes">&#9881;</button>
   </div>
   <section class="sc on" id="s0">
+    <div class="mascote"><img src="menina.png" alt=""></div>
     <div class="hm">
       <button data-go="s1"><b>Alfabeto</b><span>Letras, sons e figuras</span></button>
       <button data-go="s2"><b>Números</b><span>Contar até 20</span></button>
@@ -89,7 +93,7 @@ function iniciar(){
 var A='ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
 var E=['🐝','⚽','🏠','🎲','🐘','🌸','🐱','🚁','🏝️','🐊','🥝','🦁','🐵','☁️','🥚','🦆','🧀','🐭','☀️','🐢','🍇','🐄','🧇','☕','🐃','🦓'];
 var P=['abelha','bola','casa','dado','elefante','flor','gato','helicóptero','ilha','jacaré','kiwi','leão','macaco','nuvem','ovo','pato','queijo','rato','sol','tartaruga','uva','vaca','waffle','xícara','yak','zebra'];
-var K='abc_v5',st={p:0,s:1,u:1,m:20,g:0,v:.6};
+var K='abc_v6',st={p:0,s:1,u:1,m:20,g:0,v:.6};
 try{var r=JSON.parse(localStorage.getItem(K)||'null');if(r)st=Object.assign(st,r)}catch(e){}
 function sv(){try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}}
 function $(i){return document.getElementById(i)}
