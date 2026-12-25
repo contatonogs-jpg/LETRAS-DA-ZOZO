@@ -18,13 +18,15 @@ h1{font-size:19px;font-weight:600;margin:0;flex:1}
 .hm button{min-height:96px;border-radius:12px;border:1.5px solid #D6CFC1;background:#fff;color:#17181A;text-align:left;padding:18px;font:inherit;cursor:pointer;display:flex;flex-direction:column;justify-content:center}
 .hm b{font-size:18px;font-weight:600}
 .hm span{font-size:13px;color:#6B6459;margin-top:3px}
-.g{display:grid;gap:9px}.ga{grid-template-columns:repeat(5,1fr)}.gn{grid-template-columns:repeat(4,1fr)}
-.cd{min-height:100px;border-radius:10px;border:1.5px solid #D6CFC1;background:#fff;color:#17181A;padding:14px 5px;font:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
-.cd:active{background:#F0EBE1}
-.cd .L,.cd .n{font-size:42px;font-weight:700;line-height:1}
-.cd .w{font-size:13px;color:#6B6459}
-.grande .cd .L,.grande .cd .n{font-size:60px}
-.grande .cd{min-height:124px}
+.g{display:grid;gap:9px}.ga{grid-template-columns:repeat(4,1fr)}.gn{grid-template-columns:repeat(4,1fr)}
+.cd{min-height:132px;border-radius:10px;border:1.5px solid #D6CFC1;background:#fff;color:#17181A;padding:12px 5px;font:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
+.cd:active,.cd.on{background:#EAF3EF;border-color:#1F6F5C}
+.cd .L,.cd .n{font-size:40px;font-weight:700;line-height:1}
+.cd .e{font-size:30px;line-height:1.1}
+.cd .w{font-size:12px;color:#6B6459;text-align:center}
+.grande .cd{min-height:160px}
+.grande .cd .L,.grande .cd .n{font-size:56px}
+.grande .cd .e{font-size:42px}
 .dt{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;margin-top:20px}
 .dot{width:19px;height:19px;border-radius:50%;border:2px solid #17181A}
 .bw{text-align:center;font-size:22px;font-weight:600;margin:16px 0 0}
@@ -56,7 +58,7 @@ h1{font-size:19px;font-weight:600;margin:0;flex:1}
   </div>
   <section class="sc on" id="s0">
     <div class="hm">
-      <button data-go="s1"><b>Alfabeto</b><span>Letras e sons</span></button>
+      <button data-go="s1"><b>Alfabeto</b><span>Letras, sons e figuras</span></button>
       <button data-go="s2"><b>Números</b><span>Contar até 20</span></button>
       <button data-go="g1"><b>Ache a letra</b><span>Escuta e escolha</span></button>
       <button data-go="g2"><b>Conte os pontos</b><span>Quantidade</span></button>
@@ -74,6 +76,7 @@ h1{font-size:19px;font-weight:600;margin:0;flex:1}
   </section>
   <section class="sc" id="s3">
     <div class="rw"><span>Som e voz</span><button class="sw on" id="w1">Ligado</button></div>
+    <div class="rw"><span>Velocidade da fala</span><button class="sw" id="w6">Lenta</button></div>
     <div class="rw"><span>Letras</span><button class="sw" id="w2">Maiúsculas</button></div>
     <div class="rw"><span>Tamanho</span><button class="sw" id="w3">Normal</button></div>
     <div class="rw"><span>Números até</span><button class="sw" id="w4">20</button></div>
@@ -83,27 +86,31 @@ h1{font-size:19px;font-weight:600;margin:0;flex:1}
 </div>
 <script>
 function iniciar(){
-var A='ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split(''),P=['abelha','bola','casa','dado','elefante','flor','gato','helicoptero','ilha','jacare','kiwi','leao','macaco','nuvem','ovo','pato','queijo','rato','sol','tartaruga','uva','vaca','waffle','xicara','yak','zebra'];
-var K='abc_v3',st={p:0,s:1,u:1,m:20,g:0};
+var A='ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+var E=['🐝','⚽','🏠','🎲','🐘','🌸','🐱','🚁','🏝️','🐊','🥝','🦁','🐵','☁️','🥚','🦆','🧀','🐭','☀️','🐢','🍇','🐄','🧇','☕','🐃','🦓'];
+var P=['abelha','bola','casa','dado','elefante','flor','gato','helicóptero','ilha','jacaré','kiwi','leão','macaco','nuvem','ovo','pato','queijo','rato','sol','tartaruga','uva','vaca','waffle','xícara','yak','zebra'];
+var K='abc_v5',st={p:0,s:1,u:1,m:20,g:0,v:.6};
 try{var r=JSON.parse(localStorage.getItem(K)||'null');if(r)st=Object.assign(st,r)}catch(e){}
 function sv(){try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}}
 function $(i){return document.getElementById(i)}
 var pts=$('pts'),bk=$('bk'),tt=$('tt');
-function fala(t){if(!st.s||!('speechSynthesis'in window))return;var u=new SpeechSynthesisUtterance(t);u.lang='pt-BR';u.rate=.8;u.pitch=1.2;speechSynthesis.cancel();speechSynthesis.speak(u)}
+function fala(t){if(!st.s||!('speechSynthesis'in window))return;var u=new SpeechSynthesisUtterance(t);u.lang='pt-BR';u.rate=st.v||.6;u.pitch=1;var vs=speechSynthesis.getVoices().filter(function(x){return x.lang&&x.lang.indexOf('pt')===0});if(vs.length)u.voice=vs[0];speechSynthesis.speak(u)}
 function addp(){st.p++;if(pts)pts.textContent=st.p;sv()}
-var T={s0:'Vamos aprender',s1:'Alfabeto',s2:'Numeros',g1:'Ache a letra',g2:'Conte os pontos',s3:'Ajustes'};
+var T={s0:'Vamos aprender',s1:'Alfabeto',s2:'Números',g1:'Ache a letra',g2:'Conte os pontos',s3:'Ajustes'};
 function show(i){document.querySelectorAll('.sc').forEach(function(s){s.classList.remove('on')});$(i).classList.add('on');if(tt)tt.textContent=T[i]||'';if(bk)bk.style.display=i==='s0'?'none':'inline-block';if(i==='g1')novaLetra();if(i==='g2')novoConte()}
-function rABC(){var g=$('ag');g.innerHTML='';A.forEach(function(L,i){var b=document.createElement('button');b.className='cd';b.innerHTML='<span class="L">'+(st.u?L:L.toLowerCase())+'</span><span class="w">'+P[i]+'</span>';b.setAttribute('aria-label','Letra '+L+', '+P[i]);b.onclick=function(){fala(L+'. '+P[i])};g.appendChild(b)})}
-function rNum(){var g=$('ng');g.innerHTML='';for(var n=1;n<=st.m;n++){(function(n){var b=document.createElement('button');b.className='cd';b.innerHTML='<span class="n">'+n+'</span>';b.setAttribute('aria-label','Numero '+n);b.onclick=function(){fala(String(n));var d=$('nd');d.innerHTML='';for(var i=0;i<n;i++){var s=document.createElement('span');s.className='dot';d.appendChild(s)}$('nw').innerHTML=n+'<small>'+n+(n===1?' ponto':' pontos')+'</small>'};g.appendChild(b)})(n)}}
+function rABC(){var g=$('ag');g.innerHTML='';A.forEach(function(L,i){var b=document.createElement('button');b.className='cd';b.innerHTML='<span class="L">'+(st.u?L:L.toLowerCase())+'</span><span class="e">'+E[i]+'</span><span class="w">'+P[i]+'</span>';b.setAttribute('aria-label','Letra '+L+', '+P[i]);b.onclick=function(){b.classList.add('on');setTimeout(function(){b.classList.remove('on')},800);fala(L);setTimeout(function(){fala(P[i])},1000)};g.appendChild(b)})}
+function rNum(){var g=$('ng');g.innerHTML='';for(var n=1;n<=st.m;n++){(function(n){var b=document.createElement('button');b.className='cd';b.innerHTML='<span class="n">'+n+'</span>';b.setAttribute('aria-label','Número '+n);b.onclick=function(){b.classList.add('on');setTimeout(function(){b.classList.remove('on')},500);fala(String(n));var d=$('nd');d.innerHTML='';for(var i=0;i<n;i++){var s=document.createElement('span');s.className='dot';d.appendChild(s)}$('nw').innerHTML=n+'<small>'+n+(n===1?' ponto':' pontos')+'</small>'};g.appendChild(b)})(n)}}
 var al='';
-function novaLetra(){var lf=$('lf');if(lf)lf.textContent='';var pl=A.slice().sort(function(){return Math.random()-.5});al=pl[0];var v=st.u?al:al.toLowerCase();$('lq').textContent='Onde esta a letra '+v+'?';var box=$('lo');box.innerHTML='';pl.slice(0,4).sort(function(){return Math.random()-.5}).forEach(function(L){var b=document.createElement('button');b.textContent=st.u?L:L.toLowerCase();b.onclick=function(){if(L===al){b.className='ok';addp();$('lf').textContent='Isso.';fala('Isso');setTimeout(novaLetra,1000)}else{b.className='no';$('lf').textContent='Tente outra vez.';fala('Tente outra vez')}};box.appendChild(b)});setTimeout(function(){fala(v)},200)}
+function novaLetra(){var lf=$('lf');if(lf)lf.textContent='';var pl=A.slice().sort(function(){return Math.random()-.5});al=pl[0];var v=st.u?al:al.toLowerCase();$('lq').textContent='Onde está a letra '+v+'?';var box=$('lo');box.innerHTML='';pl.slice(0,4).sort(function(){return Math.random()-.5}).forEach(function(L){var b=document.createElement('button');b.textContent=st.u?L:L.toLowerCase();b.onclick=function(){if(L===al){b.className='ok';addp();$('lf').textContent='Isso.';fala('Isso');setTimeout(novaLetra,1400)}else{b.className='no';$('lf').textContent='Tente outra vez.';fala('Tente outra vez')}};box.appendChild(b)});setTimeout(function(){fala(v)},700)}
 var an=0;
-function novoConte(){var cf=$('cf');if(cf)cf.textContent='';var lim=st.m<=10?5:8;an=1+Math.floor(Math.random()*lim);var s=$('cst');s.innerHTML='';for(var i=0;i<an;i++){var d=document.createElement('span');d.className='dot';s.appendChild(d)}var set=[an];while(set.length<4){var c=1+Math.floor(Math.random()*(lim+1));if(set.indexOf(c)<0)set.push(c)}var box=$('co');box.innerHTML='';set.sort(function(){return Math.random()-.5}).forEach(function(n){var b=document.createElement('button');b.textContent=n;b.onclick=function(){if(n===an){b.className='ok';addp();$('cf').textContent='Certo.';fala('Certo');setTimeout(novoConte,1000)}else{b.className='no';$('cf').textContent='Conte de novo.';fala('Conte de novo')}};box.appendChild(b)})}
+function novoConte(){var cf=$('cf');if(cf)cf.textContent='';var lim=st.m<=10?5:8;an=1+Math.floor(Math.random()*lim);var s=$('cst');s.innerHTML='';for(var i=0;i<an;i++){var d=document.createElement('span');d.className='dot';s.appendChild(d)}var set=[an];while(set.length<4){var c=1+Math.floor(Math.random()*(lim+1));if(set.indexOf(c)<0)set.push(c)}var box=$('co');box.innerHTML='';set.sort(function(){return Math.random()-.5}).forEach(function(n){var b=document.createElement('button');b.textContent=n;b.onclick=function(){if(n===an){b.className='ok';addp();$('cf').textContent='Certo.';fala('Certo');setTimeout(novoConte,1400)}else{b.className='no';$('cf').textContent='Conte de novo.';fala('Conte de novo')}};box.appendChild(b)})}
 document.querySelectorAll('[data-go]').forEach(function(e){e.onclick=function(){show(e.dataset.go)}});
 if(bk)bk.onclick=function(){show('s0')};$('gr').onclick=function(){show('s3')};
 $('ls').onclick=function(){fala(st.u?al:al.toLowerCase())};$('cs2').onclick=function(){fala(String(an))};
-function pint(){var w1=$('w1'),w2=$('w2'),w3=$('w3'),w4=$('w4'),ap=$('app');if(w1){w1.textContent=st.s?'Ligado':'Mudo';w1.classList.toggle('on',!!st.s)}if(w2)w2.textContent=st.u?'Maiúsculas':'Minúsculas';if(w3){w3.textContent=st.g?'Grande':'Normal';w3.classList.toggle('on',!!st.g)}if(w4)w4.textContent=st.m;if(ap)ap.classList.toggle('grande',!!st.g)}
-$('w1').onclick=function(){st.s=st.s?0:1;sv();pint()};
+var VEL=['Lenta','Média','Rápida'],VN=[.6,.8,1];
+function pint(){var w1=$('w1'),w2=$('w2'),w3=$('w3'),w4=$('w4'),w6=$('w6'),ap=$('app');if(w1){w1.textContent=st.s?'Ligado':'Mudo';w1.classList.toggle('on',!!st.s)}if(w6)w6.textContent=VEL[VN.indexOf(st.v)<0?0:VN.indexOf(st.v)];if(w2)w2.textContent=st.u?'Maiúsculas':'Minúsculas';if(w3){w3.textContent=st.g?'Grande':'Normal';w3.classList.toggle('on',!!st.g)}if(w4)w4.textContent=st.m;if(ap)ap.classList.toggle('grande',!!st.g)}
+$('w1').onclick=function(){st.s=st.s?0:1;sv();pint();if(st.s)fala('Som ligado')};
+$('w6').onclick=function(){var i=VN.indexOf(st.v);st.v=VN[(i+1)%3];sv();pint();fala('Assim')};
 $('w2').onclick=function(){st.u=st.u?0:1;sv();pint();rABC()};
 $('w3').onclick=function(){st.g=st.g?0:1;sv();pint()};
 $('w4').onclick=function(){st.m=st.m===20?10:20;sv();pint();rNum()};
